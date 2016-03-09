@@ -67,7 +67,6 @@ location /files/thumbs/ {
 }
 ```
 
-
 ## Používání Palette
 Varianty obrázku se tvoří ze zdrojového obrázku pomocí zápisu **image query**.
 Pomocí image query se určuje které všechny effekty a transformace chceme na obrázek použít a v jakém pořadí to má být.
@@ -82,7 +81,7 @@ Tato část image query nemusí být zadána, pokud již máme nějakým způsob
 
 **Příklad:** `files/obraze.png@Resize;100;200&Grayscale`
 
-Přehled jednotlivých filtrů s popisem a příklady je k nalezení zde.
+[Přehled jednotlivých filtrů s popisem a příklady je k nalezení zde.](http://palette.pavlista.cz/)
 
 **3)** Některé filtry používají parametry, pomocí kterých se nastavují další vlastnosti filtru. 
 Tyto parametry oddělují pomocí středníku `;`.
