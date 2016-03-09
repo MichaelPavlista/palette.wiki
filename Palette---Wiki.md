@@ -66,3 +66,31 @@ location /files/thumbs/ {
     try_files $uri $uri/ /files/thumbs/palette-server.php$is_args$args;
 }
 ```
+
+
+## Používání Palette
+Varianty obrázku se tvoří ze zdrojového obrázku pomocí zápisu **image query**.
+Pomocí image query se určuje které všechny effekty a transformace chceme na obrázek použít a v jakém pořadí to má být.
+
+### Zápis Image Query
+**1)** Image query začíná relativní nebo absolutní cestou k souboru zdrojového obrázku, po ní následuje znak `@`.
+Tato část image query nemusí být zadána, pokud již máme nějakým způsobem nastavené z kterého obrázku chceme vytvářet variantu.
+
+**Příklad:** `files/obrazek.png@`
+
+**2)** Po té následuje výčet filtrů které chceme na obrázek aplikovat. Jednotlivé filtry se oddělují znakem `&` nebo `|` 
+
+**Příklad:** `files/obraze.png@Resize;100;200&Grayscale`
+
+Přehled jednotlivých filtrů s popisem a příklady je k nalezení zde.
+
+**3)** Některé filtry používají parametry, pomocí kterých se nastavují další vlastnosti filtru. 
+Tyto parametry oddělují pomocí středníku `;`.
+
+**Příklad:** `files/obrazek.png@Resize;150&Grayscale&Contrast;-50`
+
+**4)** U některých parametrů filrů které jsou nepovinné, nebo mají defaultní hodnotu lze jejich vyplnění v query přeskočit pomocí střeníku.
+
+**Příklad:** `files/obrazek.png@Resize;150;;crop`
+
+### Příklady reálného použití V PHP
