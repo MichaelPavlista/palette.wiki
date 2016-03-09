@@ -46,7 +46,7 @@ $palette->serverResponse();
 ####4. Přesměrujeme neexistující soubory a adresáře na backend
 V umístění, které jsme si zvolily jako úložiště nastavíme přesměrování všech neexistujících souborů a adresářů na vytvořený soubor s backendem.
 
-#####Nastavení v Apache
+#####Vorové Nastavení v Apache
 Do složky úložiště přidáme následující soubor .httacess:
 ```apache
 #<IfModule mod_rewrite.c>
@@ -58,7 +58,7 @@ Do složky úložiště přidáme následující soubor .httacess:
 #</IfModule>
 ```
 
-#####Nastavení Nginx
+#####Vzorové Nastavení Nginx
 Do sekce nastavení aktuálního serveru přidáme sekci:
 ```nginx
 location /files/thumbs/ {
