@@ -116,5 +116,5 @@ echo $palette->getUrl('image.png', 'Resize;150;120&Rotate;-90&Border;1;1;#ccc');
 ```
 
 ### Důležité odkazy
-[Dokumentace filtrů Palette](http://palette.pavlista.cz/)
-[Rozšíření pro Nette](https://github.com/MichaelPavlista/nette-palette)
+- [Dokumentace filtrů Palette](http://palette.pavlista.cz/)
+- [Rozšíření pro Nette](https://github.com/MichaelPavlista/nette-palette)
