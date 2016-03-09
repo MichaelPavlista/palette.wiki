@@ -81,7 +81,7 @@ Tato část image query nemusí být zadána, pokud již máme nějakým způsob
 
 **Příklad:** `files/obraze.png@Resize;100;200&Grayscale`
 
-[Přehled jednotlivých filtrů s popisem a příklady je k nalezení zde.](http://palette.pavlista.cz/)
+Přehled jednotlivých filtrů s popisem a příklady je k [nalezení zde.](http://palette.pavlista.cz/)
 
 **3)** Některé filtry používají parametry, pomocí kterých se nastavují další vlastnosti filtru. 
 Tyto parametry oddělují pomocí středníku `;`.
@@ -114,3 +114,7 @@ echo $palette->getUrl('image.png', 'Resize;150;120&Rotate;-90&Border;1;1;#ccc');
 ```html+php
 <img src='<?=$palette('image.png@Resize;150;120')?>' alt='Resized image' />
 ```
+
+### Důležité odkazy
+[Dokumentace filtrů Palette](http://palette.pavlista.cz/)
+[Rozšíření pro Nette](https://github.com/MichaelPavlista/nette-palette)
