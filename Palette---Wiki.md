@@ -37,5 +37,8 @@ V umístění, které jsme si zvolily jako úložiště vygenerovaných variant 
 
 **Kód souboru by měl vypadat například takto:**
 ```php
+<?php
+// !!! Zde je nutné implementovat získání již nakonfigurované instance služby Palette.
+// Popřípadě ji vytvořit se stejným nastavením znovu. V tom případě ale pozor na zadávané cesty.
 $palette->serverResponse();
 ```
