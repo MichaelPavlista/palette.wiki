@@ -31,3 +31,11 @@ $generator = new Palette\Generator\Server(
 
 $palette = new Palette\Service($generator);
 ```
+
+####3. Vytvoříme a připravíme backend pro Palette
+V umístění, které jsme si zvolily jako úložiště vygenerovaných variant (storagePath) je nutné vytvořit soubor palette-server.php, v kterém na instanci služby Palette (Palette\Service) zavoláme metodu serverResponse.
+
+**Kód souboru by měl vypadat například takto:**
+```php
+$palette->serverResponse();
+```
