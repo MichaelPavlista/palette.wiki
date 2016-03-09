@@ -33,7 +33,7 @@ $palette = new Palette\Service($generator);
 ```
 
 ####3. Vytvoříme a připravíme backend pro Palette
-V umístění, které jsme si zvolily jako úložiště vygenerovaných variant (storagePath) je nutné vytvořit soubor palette-server.php, v kterém na instanci služby Palette (Palette\Service) zavoláme metodu serverResponse.
+V umístění, které jsme si zvolily jako úložiště vygenerovaných variant (storagePath) je nutné vytvořit soubor server.php (jméno může být libovolné), v kterém na instanci služby Palette (Palette\Service) zavoláme metodu serverResponse.
 
 **Kód souboru by měl vypadat například takto:**
 ```php
@@ -41,4 +41,19 @@ V umístění, které jsme si zvolily jako úložiště vygenerovaných variant 
 // !!! Zde je nutné implementovat získání již nakonfigurované instance služby Palette.
 // Popřípadě ji vytvořit se stejným nastavením znovu. V tom případě ale pozor na zadávané cesty.
 $palette->serverResponse();
+```
+
+####4. Přesměrujeme neexistující soubory a adresáře na backend
+V umístění, které jsme si zvolily jako úložiště nastavíme přesměrování všech neexistujících souborů a adresářů na vytvořený soubor s backendem.
+
+#####Vzorové Nastavení v Apache
+Do složky úložiště přidáme následující soubor .httacess
+```apache
+#<IfModule mod_rewrite.c>
+    RewriteEngine on
+    #RewriteBase /
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^.*$ palette-server.php [PT,L]
+#</IfModule>
 ```
