@@ -1,5 +1,5 @@
 #Palette
-PHP rozšíření umožňující pokročilou manipulaci s obrázky a usnadňující tvoření miniatur a verzí obrázků.
+PHP rozšíření umožňující pokročilou manipulaci s obrázky, vytváření jejich miniatur a verzí.
 
 ##K čemu Palette slouží a jak funguje?
 - Palette slouží k jednoduchému tvoření různých variant obrázku.
@@ -7,12 +7,27 @@ PHP rozšíření umožňující pokročilou manipulaci s obrázky a usnadňují
 - Generování varianty obrázku se neprovádí při běhu spušťěného PHP scriptu, Palette pouze **vygeneruje url** adresu na které bude požadovaná varianta dostupná. Až při naštívění této url se tato varianta (pokud nebyla již vytvořena dříve) vygeneruje.   Díky tomuto principu vytváření variant obrázku není problém na jedné stránce generovat klidně 100+ variant bez toho, aby PHP došly prostředky, nebo načítání stránky trvalo delší dobu.
 
 ## Instalace a nastavení
-1) Palette naistalujeme do projektu nejlépe pomocí composeru.
+####1. Palette naistalujeme do projektu nejlépe pomocí composeru.
 
      php composer.phar require pavlista/palette
 
-2) Vytvoříme instanci služby **Palette\Service**, která zajišťuje přístup k funkcím Palette.
+####2. Vytvoříme instanci služby **Palette\Service**, která zajišťuje přístup k funkcím Palette.
 Třída má pouze jeden povinný parametr a to instanci třídy, která implementuje interface Palette\Generator\IPictureGenerator v Palette je již připravená implementace a to třída **Palette\Generator\Server**.
 
-Vytvoření instance Palette by mělo vypadat takto:
+**Argumenty Palette\Generator\Server jsou:**
+- **storagePath**: Relativní nebo absolutní cesta ke složce do které se mají vygenerované miniatury a obrázky ukládat. Tato složka musí existovat a musí být do ní možné zapisovat!
+- **storageUrl** Absolutní url adresa s lomítkem na konci na které je složka s miniatury veřejně dostupná.
+- **basePath:** Absolutní cesta k document rootu webu. Tento parametr je nepovinný.
 
+**Vytvoření instance Palette by tedy mělo vypadat takto:**
+
+```php
+$generator = new Palette\Generator\Server(
+
+    'files/thumbs', // storagePath
+    'http://www.example.com/files/thumbs/', // storageUrl
+    '/var/www/example.com/' // basePath
+);
+
+$palette = new Palette\Service($generator);
+```
